@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: PR Preview
+
+on:
+  pull_request_target:
+    branches:
+      - gh-pages
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - closed
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: pages-preview
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy preview
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out PR content
+        if: github.event.action != 'closed'
+        uses: actions/checkout@v6
+        with:
+          path: source
+          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+
+      - name: Check out Pages site
+        uses: actions/checkout@v6
+        with:
+          path: site
+          ref: gh-pages
+
+      - name: Update preview
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_ACTION: ${{ github.event.action }}
+        run: |
+          preview_dir="site/pr/$PR_NUMBER"
+          rm -rf "$preview_dir"
+
+          if [ "$PR_ACTION" != "closed" ]; then
+            mkdir -p "$preview_dir"
+            find source -type l -delete
+            tar \
+              --exclude='./.git' \
+              --exclude='./.github' \
+              --exclude='./pr' \
+              -C source \
+              -cf - . | tar -C "$preview_dir" -xf -
+          fi
+
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+
+          if git diff --cached --quiet; then
+            echo "Preview is already up to date."
+            exit 0
+          fi
+
+          if [ "$PR_ACTION" = "closed" ]; then
+            git commit -m "Remove preview for PR #$PR_NUMBER"
+          else
+            git commit -m "Update preview for PR #$PR_NUMBER"
+          fi
+
+          for attempt in 1 2 3; do
+            if git push origin gh-pages; then
+              exit 0
+            fi
+
+            git fetch origin gh-pages
+            git rebase origin/gh-pages
+          done
+
+          echo "Could not publish the preview after 3 attempts." >&2
+          exit 1
+
+      - name: Comment on PR
+        if: github.event.action != 'closed'
+        uses: actions/github-script@v7
+        env:
+          PREVIEW_URL: https://faithlife.github.io/ProclaimReleaseNotes/pr/${{ github.event.pull_request.number }}/
+        with:
+          script: |
+            const marker = '<!-- proclaim-release-notes-preview -->';
+            const body = `${marker}\n## Preview\n\nThe release notes preview is available at ${process.env.PREVIEW_URL}`;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            });
+            const existing = comments.find(
+              (comment) => comment.user.type === 'Bot' && comment.body.includes(marker)
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
+
