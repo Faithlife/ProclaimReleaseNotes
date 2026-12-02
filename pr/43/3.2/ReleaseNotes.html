@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proclaim 3.2 Release Notes</title>
+    <link href="../assets/style.css" rel="stylesheet">
+    <script src="../javascripts/downloadlinks.js"></script>
+  </head>
+  <body>
+    <div class="container">
+		    <h1>Proclaim Version 3.2</h1>
+	    <div data-version="3.2.0.0051">
+		<h3>3.2.0.0051 Thursday, March 28, 2022</h3>
+		    <ul>
+			<li data-case="PROC-10244">Fix crash importing a presentation from Planning Center with a new or updated song arrangement.</li>
+		    </ul>
+		</div>
+	    <div data-version="3.2.0.0047">
+		<h3>3.2.0.0047 Thursday, March 24, 2022</h3>
+		    <ul>
+			<li data-case="PROC-10241">Fix potential issue with dll version with one of Proclaim's dependencies. (Windows only)</li>
+			<li data-case="PROC-10238">Fix crash when attempting to update an arrangement for a cloned song.</li>
+		    </ul>
+		</div>
+	    <div data-version="3.2.0.0044">
+		<h3>3.2.0.0044 Thursday, March 24, 2022</h3>
+		    <ul>
+		    	<li data-case="PROC-10235">Fix crash viewing display settings or going On Air with multiple displays that report the same unique identifier.</li>
+			<li data-case="PROC-10240">Roll back changes to how NDI outputs are scaled on Windows.</li>
+		    </ul>
+		</div>
+	    <div data-version="3.2.0.0041">
+		<h3>3.2.0.0041 Wednesday, March 23, 2022</h3>
+		    <ul>
+		    	<li data-case="PROC-10234">Fix crash viewing display settings or going On Air with a large number of displays.</li>
+		    </ul>
+	</div>
+	    <div data-version="3.2.0.0039">
+		<h3>3.2.0.0039 Wednesday, March 23, 2022</h3>
+	    	<h4>New Proclaim Target Times</h4>
+	    <p>Add ability to specify when items should start and how long they should last</p>
+	    <ul>
+		<li data-case="PROC-9907">Add icon to Preview mode to indicate whether your service is on track with the target times.</li>
+		<li data-case="PROC-9908">Display start times in red when in when in conflict with prior durations</li>
+		<li data-case="PROC-10214">Expose HTTP appCommand API used for StreamDeck. <a href="https://support.faithlife.com/hc/en-us/articles/4972373093005">Learn more</a></li>
+	    </ul>
+	    <ul>
+		<li data-case="PROC-10176">Add Timeline settings to allow pinning the selected item to left, right, or center of the Timeline. (Settings > General).</li>
+		<li data-case="PROC-9821">Add Hide/Show item options to the Order of Service right-click menu</li>
+	    </ul>
+
+	    <h4>Bug Fixes</h4>
+	    <ul>
+		<li>Fix bug causing Proclaim not to launch on macOS 10.14 (Mac only)</li>
+		<li data-case="PROC-10222">Fix crash when importing PowerPoints with no text in them. (Windows only)</li>
+		<li data-case="PROC-10197">Fix text position issue when Chords appear at the end of a line.</li>
+		<li data-case="PROC-10182">Remove calculated durations from the standard order of service view.</li>
+		<li data-case="PROC-10165">Fall back to name match when trying to find equivalent MIDI devices.</li>
+		<li data-case="PROC-10156">Don’t double count groupings when calculating Warm Up start time.</li>
+		<li data-case="PROC-10153">Fix issue causing new text boxes to have very large font sizes.</li>
+		<li data-case="PROC-10136">Fix crash previewing lyrics in Song search. (Mac only)</li>
+		<li data-case="PROC-10133">Fix freezing video input when switching to confidence VS in Preview.</li>
+		<li data-case="PROC-10038">Make sure reused Song items retain their formatting.</li>
+		<li data-case="PROC-10036">Fix disabled state for expired sign feed items on newer macOS. (Mac only)</li>
+		<li data-case="PROC-10206">Fix crash when leaving a Bible Passage item with the Apple ColorPicker panel open. (Mac only)</li>
+		<li data-case="PROC-10196">Fix media layout settings not getting saved when creating smart media.</li>
+		<li data-case="PROC-10193">Show only a single Group or Ungroup context item based on state.</li>
+		<li data-case="PROC-10172">Pasting when on a service item in Edit view pastes as image even when focused in a field.</li>
+		<li data-case="PROC-10063">Fix scaling issues with Announcement v2 items. (Windows only)</li>
+		<li data-case="PROC-10060">Ensure Display settings are respected when changed even while On Air.</li>
+		<li data-case="PROC-10055">Update auto-advance time when scrubbing a video item.</li>
+	    </ul>
+	</div>
+	<div data-version="3.2.0.0038">
+		<h3>3.2.0.0038 Wednesday, March 23, 2022</h3>
+		    <ul>
+			    <li>Initial support for target times, bug fixes</li>
+		</ul>
+		</div>
+	    <div data-version="3.2.0.0030">
+		<h3>3.2.0.0030 Monday, February 21, 2022</h3>
+		  <ul>
+			<li>Fix bug that could cause sync issues after a long On Air session.</li>
+		  </ul>
+	  </div>
+	  <div data-version="3.2.0.0029">
+		<h3>3.2.0.0029 Thursday, February 17, 2022 (Mac only)</h3>
+		  <ul>
+			<li data-case="PROC-10105">Fix 'random' Mac crash that would occur after Proclaim had been running for a bit.</li>
+		  </ul>
+	  </div>
+	  <div data-version="3.2.0.0026">
+	  <h3>3.2.0.0026 Tuesday, February 15, 2022</h3>
+		<ul>
+		  <li data-case="PROC-10158">Select the previous existing arrangement when deleting the currently selected one.</li>
+		  <li data-case="PROC-10152">Update Arrangement lyrics from Planning Center if preferring those lyrics.</li>
+		  <li data-case="PROC-10148">Actually delete the arrangement regardless of sync status.</li>
+		  <li data-case="PROC-10145">Fix mac bug causing timeline to jump when scrolling after selecting an item.</li>
+		  <li data-case="PROC-10109">Fix 'jumping' grid view when a sync change occurs.</li>
+		  <li data-case="PROC-10077">Fix bug causing default quick screens not to apply when a new presentation is made.</li>
+		  <li data-case="PROC-9956">Fix box fill for certain custom fonts.</li>
+		  <li data-case="PROC-9585">Fix rare crash when applying smart media to Announcement v2 items.</li>
+		  <li data-case="PROC-9831">Add resize splitter to grid preview's right pane.</li>
+		  <li data-case="PROC-9508">Use cloned items for Suggested Items whose destination is both loops.</li>
+		  <li data-case="PROC-10135">Fix visual for 'expired' sign feed items on Mac.</li>
+		</ul>
+	  </div>
+      <div data-version="3.2.0.0022">
+      <h3>3.2.0.0022 Tuesday, February 1, 2022</h3>
+        <ul>
+          <li data-case="PROC-10139">Fix crash adding and removing Confidence timer cue.</li>
+          <li data-case="PROC-10140">Keep Confidence timer from reverting its value.</li>
+          <li data-case="PROC-10141">Restore full context menu when right-clicking to the left of the service item title in the order of service.</li>
+        </ul>
+      </div>
+      <div data-version="3.2.0.0021">
+      <h3>3.2.0.0021 Thursday, January 27, 2022</h3>
+        <ul>
+          <li data-case="PROC-10137">Fix rare crash opening a presentation with custom fonts</li>
+        </ul>
+      </div>
+      <div data-version="3.2.0.0020">
+      <h3>3.2.0.0020 Tuesday, January 25, 2022</h3>
+      <ul>
+        <li>Show icon for auto-advancing items and calculated timings for all service items in the Order of Service.</li>
+        <li data-case="PROC-9944">Add undo and redo arrow buttons to the top bar.</li>
+        <li data-case="PROC-9280">Download and relaunch Proclaim from the Help menu when an update is available.</li>
+        <li data-case="PROC-10034">Mac: Make vertical scroll wheels move the timeline horizonally.</li>
+        <li data-case="PROC-9687">Added an option to start the confidence timer relative to the service start time.</li>
+        <li data-case="PROC-9829">Sync song arrangement hymn number with Faithlife Music on the web.</li>
+        <li data-case="PROC-9927">Make Save as Image option save the selected slide, rather than the corresponding one in the Slides output.</li>
+        <li data-case="PROC-9986">Fix bug that caused alternate content changes to disappear while syncing.</li>
+        <li data-case="PROC-10028">Keep uploaded foreground images from becoming local</li>
+      </ul>
+    </div>
+      <div data-version="3.2.0.0014">
+      <h3>3.2.0.0014 Tuesday, December 7, 2021</h3>
+      <ul>
+       <li data-case="PROC-10053">Upgrade font support to handle newer font standards.</li>
+       <li data-case="PROC-10081">Update Bebas font to support dashes.</li>
+      </ul>
+     </div>  
+    <div data-version="3.2.0.0008">
+      <h3>3.2.0.0008 Monday, October 25, 2021</h3>
+      <ul>
+       <li data-case="PROC-10029">Make sure timeline and grid preview are fully populated.</li>
+      </ul>
+     </div>
+      <div data-version="3.2.0.0007">
+      <h3>3.2.0.0007 Monday, October 11, 2021</h3>
+      <ul>
+       <li data-case="PROC-10027">Prevent crash restoring presentations that contain cloned items.</li>
+      </ul>
+     </div>
+      <div data-version="3.2.0.0006">
+      <h3>3.2.0.0006 Thursday, October 7, 2021</h3>
+      <ul>
+       <li data-case="PROC-10018">Fix crash loading DeckLink Duo 2 device.</li>
+      </ul>
+     </div>    
+      <div data-version="3.2.0.0005">
+      <h3>3.2.0.0005 Tuesday, October 5, 2021</h3>
+      <ul>
+       <li data-case="PROC-10011">Fix crash switching presentation teams while On Air.</li>
+       <li data-case="PROC-10002">Fix issue with timeline preview appearing out-of-bounds on hover.</li>
+       <li data-case="PROC-9981">Respect background fit settings when they differ between virtual screens.</li>
+       <li data-case="PROC-10012">Update timeline and preview when arranging text fields.</li>
+      </ul>
+     </div>    
+    <div data-version="3.2.0.0003">
+      <h3>3.2.0.0003 Wednesday, September 29, 2021</h3>
+      <ul>
+       <li data-case="PROC-9990">Ensure background fill color is removed when clearing the background.</li>
+      </ul>
+     </div>      
+      <div data-version="3.2.0.0002">
+      <h3>3.2.0.0002 Monday, September 27, 2021</h3>
+      <ul>  
+        <li data-case="PROC-9341">Rework alt-content display options for more flexibility.</li>
+          <ul>
+            <li data-case="PROC-9379">Allow Main Slide content to be different on alternate screens. Now, you can change four lines of lyrics to two by removing slide breaks, show your content in another language, or add a different bible translation.</li>
+            <li>Simplify display options to Slide and Blank.</li>
+            <li>Change Background only and foreground only from options in a menu to clickable text.</li>
+            <li>Add an option to return alt content to original content.</li>
+            <li>Make OSB, Videos and other items fully customizable in alt content.</li>
+          </ul>
+          <li data-case="PROC-9605">Support Key / Fill for internal and external keying on supported Black Magic devices.</li>
+          <li data-case="PROC-9916">Include built-in support for Stream Deck with our official Stream Deck Plug-in. <a href="https://support.faithlife.com/hc/articles/4409308832525-Stream-Deck-Support">Learn more</a></li>
+          <li data-case="PROC-9283">Add ability to clone service items, not just duplicate them.</li>
+          <ul>
+            <li>Add clone option to each service item when right-clicked in the Order of Service. Clones of an item operate as if they are all the same, and changes made to a cloned item appear on all of its clones. </li>
+            <li>Add quick options to clone items to pre- and post-service loops.</li>
+          </ul>
+            <li data-case="PROC-9298">Organize sections and groupings into collapsible sections in grid preview.</li>
+            <li data-case="PROC-9494">Improve performance when loading and viewing a presentation.</li>
+          <ul>
+            <li data-case="PROC-9843">Load a selected item first to improve first time slide-generation experience, like viewing a presentation for the first time on a computer. </li>
+            <li data-case="PROC-9844">Make better use of available system resources for improved slide generation speed.</li>
+            <li data-case="PROC-9495">Mac Only: Grid Preview now has responsive scrolling. Adopts Apple-provided API to provide a smooth scrolling experience and fixes terrible lag on 4K and 5k displays such as the 5k iMac. </li>
+          </ul>
+          <li>Add the option to apply a background to multiple selected items regardless of their type. Select the whole presentation and apply a consistent background in one click. </li>
+          <li data-case="PROC-9733">Render foreground images immediately when dragged in or pasted from the clipboard.</li>
+          <li>Fix bug that causes us not to show example text in Default Media and Default Confidence settings.</li>
+          <li data-case="PROC-9861">Fix bug that causes motion backgrounds on alt-content screens to not respect the chosen media layout setting.</li>
+          <li data-case="PROC-9633">Retain the selected tab across service item changes. </li>
+          <li data-case="PROC-9693">Fix bug that causes Powerpoint images to be imported at a lower resolution.</li>
+        </ul>
+    </div>  
+  </body>
+</html>
